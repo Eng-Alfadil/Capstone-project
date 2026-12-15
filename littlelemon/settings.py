@@ -76,7 +76,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'littlelemon',
-        'USER': 'root',
+        'USER': 'my_root',
         'PASSWORD': 'StrongPassword123!',
         'HOST': '127.0.0.1',
         'PORT': '3306',
