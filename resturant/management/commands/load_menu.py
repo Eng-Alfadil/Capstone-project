@@ -49,20 +49,35 @@ DISHES = [
 
 
 class Command(BaseCommand):
-    help = 'Load the Little Lemon sample dishes into the menu.'
+    help = 'Load the Little Lemon dishes, or fill in missing images and descriptions.'
 
     def handle(self, *args, **options):
         created = 0
+        updated = 0
         for dish in DISHES:
-            _, was_created = Menu.objects.get_or_create(
-                title=dish['title'],
-                defaults={
-                    'price': dish['price'],
-                    'inventory': dish['inventory'],
-                    'image': dish['image'],
-                    'description': dish['description'],
-                },
-            )
-            created += was_created
+            obj = Menu.objects.filter(title__iexact=dish['title']).first()
+
+            if obj is None:
+                Menu.objects.create(
+                    title=dish['title'],
+                    price=dish['price'],
+                    inventory=dish['inventory'],
+                    image=dish['image'],
+                    description=dish['description'],
+                )
+                created += 1
+                continue
+
+            changed = []
+            if obj.image != dish['image']:
+                obj.image = dish['image']
+                changed.append('image')
+            if not obj.description:
+                obj.description = dish['description']
+                changed.append('description')
+            if changed:
+                obj.save(update_fields=changed)
+                updated += 1
+
         self.stdout.write(self.style.SUCCESS(
-            f'{created} dish(es) added, {len(DISHES) - created} already existed.'))
+            f'{created} dish(es) added, {updated} dish(es) updated.'))
