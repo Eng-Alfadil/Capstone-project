@@ -1,0 +1,175 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Little Lemon</title>
+
+    <meta name="description" content="Little Lemon Mediterranean Restaurant">
+
+    <meta name="author" content="Little Lemon Restaurant">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon"
+          type="image/x-icon"
+          href="{% static 'img/favicon.ico' %}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Karla&family=Markazi+Text:wght@500&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="{% static 'img/logo.png' %}" alt="Little Lemon Logo">
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'booking' %}">Book</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+
+        <article id="hero">
+
+            <h1 class="heading-shadow">SPECIAL OFFER</h1>
+
+            <p>30% Off This Weekend</p>
+
+            <a href="{% url 'booking' %}" class="cta">Book now</a>
+
+        </article>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about">
+
+        <article>
+
+            <h2>About Little Lemon</h2>
+
+            <p>
+                Little Lemon is a family-owned Mediterranean restaurant
+                based in Chicago, Illinois.
+            </p>
+
+            <p>
+                We focus on traditional recipes served with a modern twist.
+                Our restaurant offers delicious dishes inspired by Italian,
+                Greek, and Turkish culture.
+            </p>
+
+        </article>
+
+    </section>
+
+
+    <!-- Main Content -->
+    <section>
+
+        <!-- Menu Section -->
+        <article id="menu">
+
+            <h2>Our New Menu</h2>
+
+            <img src="{% static 'img/Grill.jpg' %}" alt="Grilled Food">
+
+            <p>
+                Our menu consists of 12-15 seasonal items based on Italian,
+                Greek, and Turkish culture.
+            </p>
+
+            <p>
+                <a href="{% url 'menu' %}">See our new menu</a>
+            </p>
+
+        </article>
+
+
+        <!-- Booking Section -->
+        <article id="book">
+
+            <h2>Book a Table</h2>
+
+            <img src="{% static 'img/salad.jpg' %}" alt="Restaurant Salad">
+
+            <p>
+                Reserve your table for an Italian, Greek, and Turkish
+                dining experience.
+            </p>
+
+            <p>
+                <a href="{% url 'booking' %}">Book your table now</a>
+            </p>
+
+        </article>
+
+
+        <!-- Opening Hours -->
+        <article>
+
+            <h2>Opening Hours</h2>
+
+            <img src="{% static 'img/head_chef.jpg' %}" alt="Head Chef">
+
+            <p>
+                The Little Lemon Restaurant is open 7 days a week,
+                except for public holidays.
+            </p>
+
+            <ul>
+                <li>Mon - Fri: 2pm - 10pm</li>
+                <li>Sat: 2pm - 11pm</li>
+                <li>Sun: 2pm - 9pm</li>
+            </ul>
+
+        </article>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <article>
+
+            <img src="{% static 'img/logo_footer.png' %}"
+                 alt="Little Lemon Footer Logo">
+
+        </article>
+
+        <article>
+
+            <p>
+                Copyright {% now "Y" %} Little Lemon
+            </p>
+
+        </article>
+
+    </footer>
+
+</body>
+
+</html>

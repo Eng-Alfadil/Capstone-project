@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu - Little Lemon{% endblock %}
+
+{% block content %}
+<section>
+
+    <article id="menu">
+        <h2>Our Menu</h2>
+
+        <p>
+            Our menu consists of seasonal items based on Italian,
+            Greek, and Turkish culture.
+        </p>
+    </article>
+
+</section>
+
+{% if items %}
+<section class="menu-grid">
+    {% for item in items %}
+    <article class="menu-item">
+        {% if item.image %}
+        <img src="{% static item.image %}" alt="{{ item.title }}">
+        {% endif %}
+
+        <h3>{{ item.title }}</h3>
+
+        {% if item.description %}
+        <p>{{ item.description }}</p>
+        {% endif %}
+
+        <p class="menu-item-price">${{ item.price }}</p>
+
+        <p class="menu-item-stock">
+            {% if item.inventory > 0 %}Available ({{ item.inventory }} left){% else %}Sold out{% endif %}
+        </p>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section>
+    <article>
+        <p>The menu is being updated. Please check back soon.</p>
+    </article>
+</section>
+{% endif %}
+
+<section>
+    <article>
+        <p><a href="{% url 'booking' %}">Book your table now</a></p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book a Table - Little Lemon{% endblock %}
+
+{% block content %}
+<section>
+
+    <article id="book">
+        <h2>Book a Table</h2>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <p>
+            Reserve your table for an Italian, Greek, and Turkish
+            dining experience.
+        </p>
+
+        <form method="post" action="{% url 'booking' %}">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <p>
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </p>
+            {% endfor %}
+
+            <button type="submit" id="button">Book now</button>
+        </form>
+    </article>
+
+    <article>
+        <img src="{% static 'img/salad.jpg' %}" alt="Restaurant Salad">
+    </article>
+
+</section>
+{% endblock %}

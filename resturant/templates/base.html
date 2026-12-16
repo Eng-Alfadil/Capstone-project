@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Little Lemon{% endblock %}</title>
+
+    <meta name="description" content="Little Lemon Mediterranean Restaurant">
+    <meta name="author" content="Little Lemon Restaurant">
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla&family=Markazi+Text:wght@500&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <img src="{% static 'img/logo.png' %}" alt="Little Lemon Logo">
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'booking' %}">Book</a></li>
+        </ul>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <article>
+            <img src="{% static 'img/logo_footer.png' %}" alt="Little Lemon Footer Logo">
+        </article>
+        <article>
+            <p>Copyright {% now "Y" %} Little Lemon</p>
+        </article>
+    </footer>
+
+</body>
+
+</html>
