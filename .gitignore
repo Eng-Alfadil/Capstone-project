@@ -1,5 +1,17 @@
-venv/
-__pycache__/
-*.pyc
+# Database
+*.sqlite3
 db.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+.venv/
+
+# Environment Variables
 .env
+
+# Django
+staticfiles/
